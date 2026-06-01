@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    // "Matematika", "Fisika"
+  description String?
+  slug        String    @unique
+  formulas    Formula[]
+}
+
+model Formula {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  subcategory String?  // e.g., "Aljabar", "Mekanika"
+  
+  equation    String   // KaTeX formula string
+  description String   // Markdown/Text description
+  variables   String   // JSON string or structured text explaining variables
+  units       String?  // JSON string or text for units
+  examples    String?  // Markdown/Text for examples
+  notes       String?  // Additional notes
+  tags        String?  // Comma separated tags for search
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

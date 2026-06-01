@@ -1,26 +1,58 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f5f5f7; /* Apple grayish background */
+  --foreground: #1d1d1f; /* Apple dark text */
+  --muted: #e5e5ea; 
+  --muted-foreground: #86868b; /* Apple gray text */
+  --border: #d2d2d7; /* Apple subtle border */
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --primary: #0071e3; /* Apple active blue */
+  --primary-foreground: #ffffff;
 }
+
+/* Enforce Light Mode Only (No prefers-color-scheme override) */
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apple-style smooth cards */
+.bg-card {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.02) !important;
+  border-radius: 1.25rem !important; /* 20px */
+}
+
+/* Smooth hover effects */
+.hover\:shadow-md:hover {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08) !important;
+  transform: translateY(-2px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Sidebar styling overrides */
+aside {
+  background-color: rgba(245, 245, 247, 0.8) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(0,0,0,0.05) !important;
 }
